@@ -1,3 +1,5 @@
+Picture note: this repository ships no screenshot, banner or logo of its own in its README (the upstream README carries badges and text only), so no picture is added here rather than an invented one.
+
 ## Ovia Inc — MFlashKV fork
 
 This repository is a fork of [MiniMax-AI/MFlashKV](https://github.com/MiniMax-AI/MFlashKV), held in the Ovia Inc collection as a reference. Modifications by Ovia Inc: this header (Ovia section, Story, and evaluation note), added December 2026. Upstream code and content are otherwise unchanged from the fork point, except where a later commit says so. All credit for the project belongs to the upstream authors and contributors at MiniMax-AI; the licence is MIT, as recorded in the upstream repository.
