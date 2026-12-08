@@ -1,3 +1,34 @@
+## Ovia Inc — MFlashKV fork
+
+This repository is a fork of [MiniMax-AI/MFlashKV](https://github.com/MiniMax-AI/MFlashKV), held in the Ovia Inc collection as a reference. Modifications by Ovia Inc: this header (Ovia section, Story, and evaluation note), added December 2026. Upstream code and content are otherwise unchanged from the fork point, except where a later commit says so. All credit for the project belongs to the upstream authors and contributors at MiniMax-AI; the licence is MIT, as recorded in the upstream repository.
+
+OVIA is a studio and a lab that designs, builds and runs technology for anyone, in any domain: systems that answer, learn, create, immerse, secure and last, all of it managed end to end. This fork sits on the model infrastructure shelf of that work, beside the GPU and inference infrastructure forks, as the reference for accelerator direct access to NVMe storage.
+
+### What this is
+
+MFlashKV lets accelerator kernels read and write 4 KiB blocks on an NVMe SSD, per the upstream README. Each IoLink owns one NVMe I/O queue pair; applications group requests by link and enqueue two stages on a native stream, and the accelerator issues the first wave during submit and drains the batch during finish. The upstream README documents two initiator backends sharing the same descriptor layout: a CUDA backend, where a GPU warp drives a RoCEv2 queue pair through DOCA GPUNetIO, and an Ascend 950 backend driving a dedicated UDMA queue, plus the Linux target module that owns the NVMe controller and exports its queues. The upstream README also carries a clear safety warning: the target module takes exclusive control of the selected NVMe controller, and a write overwrites the selected block, so the write example belongs on a dedicated offline SSD; this header repeats that warning in full.
+
+### Story
+
+Inference work at scale keeps meeting the storage wall: accelerator memory is fast and small, and the layers around a model need a path to far larger storage that does not route every block through the host CPU. MFlashKV is a direct, documented answer to that path, with one descriptor shape across two accelerator families and the transport design written down in the repository. We forked MiniMax-AI/MFlashKV in December 2026 to hold that reference in the collection, as the pattern book for accelerator storage access in the model infrastructure work: how queue pairs and doorbells are owned, how batches are submitted and drained on a native stream, and how the dangerous parts, controller takeover and raw block writes, are documented plainly enough that an operator cannot miss them. The code stays upstream work under MIT; the fork claims nothing beyond curation, study and reference use.
+
+### What we evaluate
+
+- The IoLink queue pair model and shared descriptor layout across the CUDA and Ascend backends.
+- Submit and finish batching on a native stream, as an accelerator I/O pattern.
+- The target module ownership model and its documented safety boundaries.
+- The transport design documents, beside the GPU infrastructure references already in the collection.
+
+### Version française — section Ovia
+
+Ce dépôt est un fork de [MiniMax-AI/MFlashKV](https://github.com/MiniMax-AI/MFlashKV), conservé dans la collection Ovia Inc comme référence. Modifications par Ovia Inc : cet en-tête, ajouté en décembre 2026. Le code et le contenu en amont sont par ailleurs inchangés par rapport au point de fork. Tout le crédit du projet revient aux auteurs et contributeurs en amont chez MiniMax-AI; la licence est MIT, telle qu'enregistrée dans le dépôt en amont. Le README en amont avertit que le module cible prend le contrôle exclusif du contrôleur NVMe choisi et qu'une écriture écrase le bloc sélectionné; nous répétons cet avertissement. Nous conservons MFlashKV, qui permet aux noyaux d'accélérateur de lire et d'écrire des blocs de 4 Kio sur un SSD NVMe, comme référence d'infrastructure de modèle : accès direct au stockage pour accélérateurs, étudié comme patron pour les travaux d'inférence que nous exploitons.
+
+### Versión en español — sección Ovia
+
+Este repositorio es un fork de [MiniMax-AI/MFlashKV](https://github.com/MiniMax-AI/MFlashKV), conservado en la colección de Ovia Inc como referencia. Modificaciones de Ovia Inc: este encabezado, añadido en diciembre de 2026. El código y el contenido originales permanecen por lo demás sin cambios desde el punto de fork. Todo el crédito del proyecto corresponde a los autores y colaboradores originales en MiniMax-AI; la licencia es MIT, según consta en el repositorio original. El README original advierte que el módulo objetivo toma el control exclusivo del controlador NVMe elegido y que una escritura sobrescribe el bloque seleccionado; repetimos esa advertencia. Conservamos MFlashKV, que permite a los núcleos de acelerador leer y escribir bloques de 4 KiB en un SSD NVMe, como referencia de infraestructura de modelos: acceso directo de aceleradores al almacenamiento, estudiado como patrón para el trabajo de inferencia que operamos.
+
+---
+
 # MFlashKV
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-007EC6.svg)](LICENSE)
